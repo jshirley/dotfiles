@@ -1,0 +1,3 @@
+function poweron --description 'restore normal battery sleep behavior'
+    sudo pmset -b sleep 5 && sudo pmset -b disablesleep 0
+end

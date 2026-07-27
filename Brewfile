@@ -13,6 +13,7 @@ brew 'act'
 brew 'actionlint'
 brew 'autoconf'
 brew 'automake'
+brew 'awscli'
 brew 'ccache'
 brew 'cloudflared', link: false
 brew 'cmake'
@@ -64,6 +65,7 @@ brew 'vips'
 brew 'watchman'
 brew 'wget'
 brew 'yarn', link: false
+brew 'zoxide'
 
 # --- Casks ---
 cask '1password-cli'

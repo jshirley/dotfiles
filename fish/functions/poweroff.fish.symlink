@@ -1,0 +1,3 @@
+function poweroff --description 'sleep, and stay asleep, on battery'
+    sudo pmset -b sleep 0 && sudo pmset -b disablesleep 1
+end

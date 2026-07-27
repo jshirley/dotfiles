@@ -143,20 +143,22 @@ install_dotfiles () {
     link_file "$src" "$dst"
   done
 
-  for configdir in "$HOME/.config", "$HOME/.config/fish", "$HOME/.config/fish/functions", "$HOME/.config/nvim"
+  for configdir in "$HOME/.config" "$HOME/.config/fish" "$HOME/.config/fish/functions"
   do
-    mkdir -p $configdir
+    mkdir -p "$configdir"
   done
 
-  # ~/.config/ managed paths
-  for configpath in "fish" "nvim"
+  # ~/.config/fish managed paths (flat *.symlink files)
+  for src in $(find -H "$DOTFILES_ROOT/fish" -maxdepth 2 -name '*.symlink' -not -path '*functions*')
   do
-    for src in $(find -H "$DOTFILES_ROOT/$configpath" -maxdepth 2 -name '*.symlink' -not -path '*functions*')
-    do
-      dst="$HOME/.config/$configpath/$(basename "${src%.*}")"
-      link_file "$src" "$dst"
-    done
+    dst="$HOME/.config/fish/$(basename "${src%.*}")"
+    link_file "$src" "$dst"
   done
+
+  # ~/.config/nvim is symlinked as a single directory, not per-file: the
+  # config is a full lazy.nvim/lua tree (init.lua, lua/, after/), which
+  # doesn't fit the flat *.symlink-per-file pattern used for fish.
+  link_file "$DOTFILES_ROOT/nvim/config" "$HOME/.config/nvim"
 
   # Link fish shell functions
   # TODO: Make the above work with subdirectories too

@@ -13,11 +13,16 @@ if type -q rbenv
     source (rbenv init - | psub)
 end
 
+if type -q zoxide
+    zoxide init fish | source
+end
+
 source ~/.config/fish/functions/git.fish
 
-fish_add_path $HOME/workarea/bin $HOME/.cargo/bin $HOME/.local/bin $HOME/go/bin
+fish_add_path $HOME/workarea/bin $HOME/.cargo/bin $HOME/.local/bin $HOME/go/bin $HOME/.kimi-code/bin
 
 set -x EDITOR nvim
+set -x VISUAL nvim
 alias vi="$EDITOR"
 alias vim="$EDITOR"
 
