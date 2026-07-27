@@ -1,22 +1,19 @@
 # Local/private config goes in the include
 [include]
         path = ~/.gitconfig.local
-[hub]
-        protocol = https
 [alias]
         co = checkout
-        promote = !$ZSH/bin/git-promote
-        wtf     = !$ZSH/bin/git-wtf
-        rank-contributors = !$ZSH/bin/git-rank-contributors
-        count   = !git shortlog -sn
+        count = !git shortlog -sn
 [color]
         diff = auto
         status = auto
         branch = auto
         ui = true
+[init]
+        defaultBranch = main
 [core]
         excludesfile = ~/.gitignore
-        editor = vim
+        editor = nvim
 [apply]
         whitespace = nowarn
 [mergetool]
@@ -26,12 +23,18 @@
 [help]
         autocorrect = 1
 [push]
-        # See `git help config` (search for push.default)
-        # for more information on different options of the below setting.
-        #
-        # Setting to git 2.0 default to suppress warning message
         default = simple
-[user]
-	email = github@shirley.im
 [url "git@github.com:"]
-	insteadOf = https://github.com/
+        insteadOf = https://github.com/
+
+# SSH commit/tag signing via 1Password. The signing key path itself is
+# machine/user-specific and belongs in ~/.gitconfig.local (see include above).
+[gpg]
+        format = ssh
+[gpg "ssh"]
+        program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+        allowedSignersFile = ~/.ssh/allowed_signers
+[commit]
+        gpgsign = true
+[tag]
+        gpgsign = true

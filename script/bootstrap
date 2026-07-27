@@ -42,8 +42,15 @@ setup_gitconfig () {
     read -e git_authorname
     user ' - What is your github author email?'
     read -e git_authoremail
+    user ' - Path to your SSH signing public key (leave blank to skip commit signing)?'
+    read -e git_signingkey
 
-    sed -e "s/AUTHORNAME/$git_authorname/g" -e "s/AUTHOREMAIL/$git_authoremail/g" -e "s/GIT_CREDENTIAL_HELPER/$git_credential/g" git/gitconfig.local.symlink.example > git/gitconfig.local.symlink
+    sed -e "s/AUTHORNAME/$git_authorname/g" -e "s/AUTHOREMAIL/$git_authoremail/g" -e "s/GIT_CREDENTIAL_HELPER/$git_credential/g" -e "s#SIGNINGKEY#$git_signingkey#g" git/gitconfig.local.symlink.example > git/gitconfig.local.symlink
+
+    if [ -z "$git_signingkey" ]
+    then
+      sed -i '' '/signingkey/d' git/gitconfig.local.symlink
+    fi
 
     success 'gitconfig'
   fi

@@ -1,49 +1,35 @@
-set -gx EDITOR /usr/local/bin/nvim
-set -gx RBENV_ROOT /usr/local/var/rbenv
-
-set -gx PATH $HOME/workarea/bin/ $PATH
-set -gx PATH /usr/local/var/rbenv/shims $HOME/workarea/go/bin/ $PATH
-set -gx PATH $HOME/.pub-cache/bin $HOME/workarea/flutter/bin $PATH
-
-# Postgres
-set -gx PATH /Applications/Postgres.app/Contents/Versions/latest/bin $PATH
-
-# Flutter
-set -gx PATH $HOME/workarea/flutter/bin/cache/dart-sdk/bin $PATH
-set -gx PATH $HOME/workarea/flutter/.pub-cache/bin $PATH
-
-# set -gx GOOGLE_APPLICATION_CREDENTIALS $HOME/.config/gcloud/DoneDid-0b1db8e6c26e.json
-
-. (rbenv init -|psub)
-
-alias wakepet="wakeonlan -i 192.168.7.255 -p 7 30:85:a9:90:3d:cf"
-
-alias vi="/usr/local/bin/nvim"
-alias vim="/usr/local/bin/nvim"
-
-# Paths to your tackle
-set tacklebox_path ~/.tackle ~/.tacklebox
-
-# Theme
-set tacklebox_theme entropy
-
-# Which modules would you like to load? (modules can be found in ~/.tackle/modules/*)
-# Custom modules may be added to ~/.tacklebox/modules/
-# Example format: set tacklebox_modules virtualfish virtualhooks
-
-# Which plugins would you like to enable? (plugins can be found in ~/.tackle/plugins/*)
-# Custom plugins may be added to ~/.tacklebox/plugins/
-# Example format: set tacklebox_plugins python extract
-
-# Load Tacklebox configuration
-. ~/.tacklebox/tacklebox.fish
-
-# Load Google Cloud
-. ~/workarea/google-cloud-sdk/path.fish.inc
-#. ~/workarea/google-cloud-sdk/completion.fish.inc
-
-for src in (find ~/.config/fish \( -name '*.fish' ! -name 'config.fish' \))
-  . $src
+if status is-interactive
+    # Commands to run in interactive sessions can go here
 end
-set -g fish_user_paths "/usr/local/opt/openssl/bin" $fish_user_paths
-set -g fish_user_paths "/usr/local/opt/sqlite/bin" $fish_user_paths
+
+# Homebrew: works whether you're on Apple Silicon (/opt/homebrew) or Intel (/usr/local)
+if test -x /opt/homebrew/bin/brew
+    eval (/opt/homebrew/bin/brew shellenv)
+else if test -x /usr/local/bin/brew
+    eval (/usr/local/bin/brew shellenv)
+end
+
+if type -q rbenv
+    source (rbenv init - | psub)
+end
+
+source ~/.config/fish/functions/git.fish
+
+fish_add_path $HOME/workarea/bin $HOME/.cargo/bin $HOME/.local/bin $HOME/go/bin
+
+set -x EDITOR nvim
+alias vi="$EDITOR"
+alias vim="$EDITOR"
+
+# pnpm
+set -gx PNPM_HOME $HOME/Library/pnpm
+if not string match -q -- $PNPM_HOME $PATH
+    set -gx PATH $PNPM_HOME $PATH
+end
+
+# userland pip
+fish_add_path $HOME/Library/Python/3.11/bin
+
+# bun
+set --export BUN_INSTALL $HOME/.bun
+set --export PATH $BUN_INSTALL/bin $PATH

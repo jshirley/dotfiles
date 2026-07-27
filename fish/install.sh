@@ -1,27 +1,18 @@
 #!/usr/bin/env bash
 
 # Setup fish shell
-if [ "$(grep /usr/local/bin/fish /etc/shells)" == "" ]; then
+FISH_BIN="$(command -v fish)"
+
+if [ -z "${FISH_BIN}" ]; then
+  echo "fish is not installed yet (it should be installed via the Brewfile first)"
+  exit 1
+fi
+
+if [ "$(grep -F "${FISH_BIN}" /etc/shells)" == "" ]; then
   echo "Adding fish to /etc/shells"
-  echo "/usr/local/bin/fish" | sudo tee -a /etc/shells
+  echo "${FISH_BIN}" | sudo tee -a /etc/shells
 fi
 
-if ! [ "${SHELL}" == "/usr/local/bin/fish" ]; then
-  chsh -s /usr/local/bin/fish
+if ! [ "${SHELL}" == "${FISH_BIN}" ]; then
+  chsh -s "${FISH_BIN}"
 fi
-
-if ! [ -d $HOME/.tacklebox ]; then
-  curl -L https://raw.githubusercontent.com/justinmayer/tacklebox/master/tools/install.fish | fish
-fi
-
-#for src in $HOME/.dotfiles/fish/*.fish
-#do
-#  dst="$HOME/.config/fish/$(basename "${src}")"
-#  if ! [ -h $dst ]; then
-#    if [ -f $dst ]; then
-#      mv $dst $dst.backup-$(date -u +"%Y-%m-%dT%H:%M:%SZ")
-#    fi
-#    echo "Symlinking $src -> $dst"
-#    ln -s $src $dst
-#  fi
-#done
